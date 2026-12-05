@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram Friend ID Finder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;display:grid;place-items:center;background:linear-gradient(135deg,#171b42,#633a87);font-family:Arial;color:#22243a}.card{width:100%;max-width:460px;background:white;border-radius:24px;padding:22px;box-shadow:0 18px 55px #0005}.hero{background:linear-gradient(135deg,#5636a3,#c13584,#f77737);color:white;text-align:center;padding:24px 14px;border-radius:17px;margin-bottom:20px}.logo{font-size:38px}.hero h1{font-size:23px;margin:7px}.hero p{font-size:13px;margin:0}h2{font-size:18px;color:#34235e}input{width:100%;padding:14px;border:1px solid #cfd1df;border-radius:11px;font-size:16px}button{border:0;border-radius:11px;padding:13px;font-size:14px;font-weight:bold;cursor:pointer}.primary{background:#6545b8;color:white;width:100%;margin-top:12px}.secondary{background:#f0edf8;color:#49377b;width:100%;margin-top:10px}.error{display:none;background:#fff0f0;color:#b42318;padding:11px;margin-top:12px;border-radius:10px}.result{display:none;background:#f7f4fc;border:1px solid #e7def6;border-radius:15px;padding:15px;margin-top:16px}.id{font-size:20px;font-weight:bold;margin:13px 0;overflow-wrap:anywhere}.actions{display:flex;gap:8px}.copy,.open{flex:1}.copy{background:#6545b8;color:white}.open{background:#fce7f3;color:#9d236b}.friend{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}.friend span{color:#777;text-align:right;overflow-wrap:anywhere}.foot{text-align:center;color:#777;font-size:11px;margin-top:15px}
+</style>
+<main class="card"><header class="hero"><div class="logo">◎</div><h1>Instagram Friend Finder</h1><p>Find your friends • Copy their Instagram IDs</p></header>
+<h2>Friend Name डालें</h2><input id="friend" placeholder="जैसे Akash, Kana, Janvi" autocomplete="off"><button class="primary" id="find">⌕ Find Instagram ID</button><div class="error" id="error">Wrong Name! यह नाम Friend List में नहीं मिला।</div>
+<section class="result" id="result"><div>📸 Instagram Account · Friend ID Found</div><div class="id" id="handle"></div><div class="actions"><button class="copy" id="copy">▢ Copy ID</button><button class="open" id="open">◎ Open Instagram</button></div></section>
+<h2>Friend List</h2><div class="friend"><b>Akash</b><span>@akashgaur179</span></div><div class="friend"><b>Kana</b><span>@goose.13660848</span></div><div class="friend"><b>Akash Gaur</b><span>@brahman_akash_gaur_0012</span></div><div class="friend"><b>Kana Thakur</b><span>@artistformoredraw_63</span></div><div class="friend"><b>Janvi</b><span>@cute_janvi_gaming_003</span></div>
+<button class="secondary" id="back">← Return Back / Reset</button><p class="foot">Demo tool • यह पेज पासवर्ड या OTP नहीं माँगता।</p></main>
+<script>
+const friends={"akash":"akashgaur179","kana":"goose.13660848","akash gaur":"brahman_akash_gaur_0012","kana thakur":"artistformoredraw_63","janvi":"cute_janvi_gaming_003"};let current="";const $=id=>document.getElementById(id);
+function find(){current=friends[$("friend").value.trim().toLowerCase()]||"";$("error").style.display=current?"none":"block";$("result").style.display=current?"block":"none";if(current)$("handle").textContent="@"+current}
+$("find").onclick=find;$("friend").onkeydown=e=>{if(e.key==="Enter")find()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("@"+current);$("copy").textContent="✓ Copied"}catch(e){$("copy").textContent="Copy not available"}};
+$("open").onclick=()=>{if(current)window.open("https://www.instagram.com/"+current+"/","_blank","noopener")};
+$("back").onclick=()=>{$("friend").value="";current="";$("error").style.display="none";$("result").style.display="none";$("copy").textContent="▢ Copy ID"};
+</script></main></html>
